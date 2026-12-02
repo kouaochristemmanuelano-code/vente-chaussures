@@ -17,6 +17,19 @@
   <tbody id="lignes"></tbody>
 </table>
 <p>Total : <strong id="total">0</strong> FCFA</p>
+<!-- Formulaire de commande -->
+<form id="formulaire" class="commande-formulaire" novalidate>
+  <label>Nom <input name="nom" required></label>
+  <label>Téléphone <input name="telephone" required></label>
+  <label>Adresse de livraison (Abidjan) <input name="adresse" required></label>
+  <label>Paiement
+    <select name="paiement"><option value="mobile_money">Mobile Money</option><option value="livraison">À la livraison</option></select>
+  </label>
+  <p id="erreur" class="commande-erreur"></p>
+  <button type="submit">Valider la commande</button>
+</form>
+<!-- Zone où s'affichera le numéro de commande -->
+<section id="confirmation" class="commande-confirmation"></section>
 </main>
 </body>
 </html>
