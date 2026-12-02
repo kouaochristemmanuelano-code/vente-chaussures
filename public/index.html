@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SneakerCI - Accueil</title>
+<link rel="stylesheet" href="accueil.css">
+</head>
+<body>
+<nav class="accueil-menu"><a href="index.html">Accueil</a> <a href="connexion.html">Connexion</a> <a href="commande.html">Commande</a> <a href="infos.html">Infos</a></nav>
+<header class="accueil-banniere"><h1>SneakerCI</h1><p>Les sneakers qu'il vous faut, livrées à Abidjan.</p></header>
+<main>
+<section class="accueil-filtres">
+  <input id="recherche" type="search" placeholder="Rechercher une chaussure" aria-label="Recherche">
+  <select id="marque" aria-label="Marque"><option value="">Toutes les marques</option></select>
+  <input id="prix" type="number" min="0" placeholder="Prix max (FCFA)" aria-label="Prix maximum">
+  <a href="commande.html">Panier (<span id="compteur">0</span>)</a>
+</section>
+<p id="message" class="accueil-message"></p>
+<section id="grille" class="accueil-grille"></section>
+<section class="accueil-avantages">
+  <div>Livraison à Abidjan</div><div>Paiement Mobile Money</div><div>Retours sous 7 jours</div>
+</section>
+</main>
+<script src="accueil.js"></script>
+</body>
+</html>
