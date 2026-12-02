@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SneakerCI - Connexion</title>
+<link rel="stylesheet" href="connexion.css">
+</head>
+<body>
+<nav class="connexion-menu"><a href="index.html">Accueil</a> <a href="connexion.html">Connexion</a> <a href="commande.html">Commande</a> <a href="infos.html">Infos</a></nav>
+<main class="connexion-carte">
+<p id="salut" class="connexion-succes" hidden></p>
+<button id="deconnexion" hidden>Déconnexion</button>
+<div id="zone">
+  <div class="connexion-onglets">
+    <button id="onglet-connexion" class="actif">Connexion</button>
+    <button id="onglet-inscription">Inscription</button>
+  </div>
+  <form id="form-connexion" novalidate>
+    <label>E-mail <input name="email" type="email" required></label>
+    <label>Mot de passe <input name="mdp" type="password" required></label>
+    <button type="submit">Se connecter</button>
+  </form>
+  <form id="form-inscription" hidden novalidate>
+    <label>Nom <input name="nom" required></label>
+    <label>E-mail <input name="email" type="email" required></label>
+    <label>Mot de passe (8 caractères min.) <input name="mdp" type="password" required></label>
+    <label>Confirmation <input name="confirmation" type="password" required></label>
+    <button type="submit">Créer mon compte</button>
+  </form>
+</div>
+<p id="message" class="connexion-erreur"></p>
+</main>
+<script src="connexion.js"></script>
+</body>
+</html>
