@@ -16,3 +16,11 @@ body { font-family: Arial, sans-serif; margin: 0; }
 .commande-tableau { width: 100%; border-collapse: collapse; display: block; overflow-x: auto; }
 .commande-tableau th, .commande-tableau td { border: 1px solid #ddd; padding: 6px; }
 .commande-tableau input { width: 60px; }
+/* Formulaire */
+.commande-formulaire { display: grid; gap: 10px; }
+.commande-formulaire label { display: grid; gap: 4px; }
+.commande-formulaire input, .commande-formulaire select { padding: 8px; }
+/* État d'erreur d'un champ */
+.commande-formulaire .commande-invalide { border: 2px solid #d00; }
+.commande-erreur { color: #d00; }
+.commande-confirmation { color: #070; font-weight: bold; }
