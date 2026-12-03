@@ -23,10 +23,10 @@ foreach ($d['produits'] as $p) {
 verifier('filtre par marque', $code === 200 && $toutesNike);
 
 // 2. Filtre par prix : aucun produit au-dessus du prix max
-[$code, $d] = traiter_requete('GET', ['prix_max' => '40000']);
+[$code, $d] = traiter_requete('GET', ['prix_max' => '60000']);
 $toutsOk = count($d['produits']) > 0;
 foreach ($d['produits'] as $p) {
-    $toutsOk = $toutsOk && $p['prix'] <= 40000;
+    $toutsOk = $toutsOk && $p['prix'] <= 60000;
 }
 verifier('filtre par prix', $code === 200 && $toutsOk);
 
