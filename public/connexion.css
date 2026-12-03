@@ -10,3 +10,6 @@ body { font-family: Arial, sans-serif; margin: 0; background: #f2f2f2; }
 .connexion-carte input { padding: 8px; }
 .connexion-erreur { color: #d00; }
 .connexion-succes { color: #070; }
+sed -i 's|<p id="message" class="connexion-erreur"></p>|<p id="message" class="connexion-erreur" aria-live="polite"></p>|' public/connexion.html
+.connexion-carte input:focus, .connexion-carte button:focus { outline: 2px solid #e63946; outline-offset: 2px; }
+
