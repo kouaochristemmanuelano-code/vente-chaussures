@@ -1,0 +1,43 @@
+/* accueil.css : style de la page Accueil (Sandrica). Téléphone d'abord. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; color: #222; background: #f6f6f6; }
+
+.accueil-menu { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; padding: 0.8rem 1rem; background: #111; }
+.accueil-menu a { color: #fff; text-decoration: none; }
+.accueil-compteur { margin-left: auto; color: #fff; }
+
+.accueil-banniere { text-align: center; padding: 2.5rem 1rem; color: #fff; background: linear-gradient(135deg, #e63946, #1d3557); }
+.accueil-banniere h1 { margin: 0 0 0.5rem; }
+
+main { padding: 1rem; max-width: 1100px; margin: 0 auto; }
+
+.accueil-filtres { display: grid; grid-template-columns: 1fr; gap: 0.6rem; margin-bottom: 1rem; }
+.accueil-filtres input, .accueil-filtres select { padding: 0.6rem; font-size: 1rem; border: 1px solid #bbb; border-radius: 6px; }
+
+.accueil-message { min-height: 1.2rem; color: #555; }
+
+/* Grille : 1 colonne sur téléphone */
+.accueil-grille { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.accueil-carte { background: #fff; border-radius: 10px; padding: 0.8rem; box-shadow: 0 1px 4px rgba(0,0,0,.15); transition: transform .2s, box-shadow .2s; }
+.accueil-carte:hover { transform: translateY(-4px); box-shadow: 0 6px 14px rgba(0,0,0,.25); } /* effet au survol */
+.accueil-carte img { width: 100%; height: 180px; object-fit: cover; background: #ddd; border-radius: 6px; }
+.accueil-carte h3 { margin: 0.5rem 0 0.2rem; }
+.accueil-marque { color: #777; margin: 0; }
+.accueil-prix { font-weight: bold; color: #e63946; }
+.accueil-carte select, .accueil-carte button { width: 100%; padding: 0.5rem; margin-top: 0.4rem; font-size: 1rem; }
+.accueil-carte button { background: #1d3557; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+.accueil-carte button:hover { background: #e63946; }
+
+.accueil-avantages { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 2rem; text-align: center; }
+.accueil-avantages div { background: #fff; padding: 1rem; border-radius: 10px; }
+
+/* Tablette */
+@media (min-width: 600px) {
+  .accueil-filtres { grid-template-columns: 2fr 1fr 1fr; }
+  .accueil-grille { grid-template-columns: repeat(2, 1fr); }
+  .accueil-avantages { grid-template-columns: repeat(3, 1fr); }
+}
+/* Ordinateur */
+@media (min-width: 900px) {
+  .accueil-grille { grid-template-columns: repeat(4, 1fr); }
+}
