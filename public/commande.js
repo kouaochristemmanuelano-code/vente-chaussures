@@ -45,7 +45,37 @@ function afficher() {
   });
   document.getElementById('total').textContent = total.toLocaleString('fr-FR');
 }
-
+// Envoi du formulaire
+document.getElementById('formulaire').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  erreur.textContent = '';
+  const f = ev.target;
+  // Validation côté client : les champs vides passent en rouge
+  let ok = true;
+  ['nom', 'telephone', 'adresse'].forEach(n => {
+    const vide = f[n].value.trim() === '';
+    f[n].classList.toggle('commande-invalide', vide);
+    if (vide) ok = false;
+  });
+  if (panier.length === 0) { erreur.textContent = 'Votre panier est vide.'; ok = false; }
+  if (!ok) return;
+  const commande = { nom: f.nom.value, telephone: f.telephone.value, adresse: f.adresse.value, paiement: f.paiement.value, lignes: panier };
+  try {
+    const r = await fetch('api/commande.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(commande)
+    });
+    const data = await r.json();
+    if (r.status === 201) {
+      // Succès : on affiche le numéro puis on vide le panier
+      document.getElementById('confirmation').textContent = 'Commande enregistrée. Numéro : ' + data.numero;
+      localStorage.removeItem('panier'); panier = []; afficher(); f.reset();
+    } else {
+      erreur.textContent = (data.erreurs || [data.erreur]).join(' - ');
+    }
+  } catch (e) { erreur.textContent = 'Erreur de connexion au serveur.'; }
+});
 // Démarrage : on charge les produits puis on affiche le panier
 (async function () {
   panier = lirePanier();
