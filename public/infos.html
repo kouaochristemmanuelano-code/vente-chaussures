@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SneakerCI - Infos</title>
+<link rel="stylesheet" href="infos.css">
+</head>
+<body>
+<nav class="infos-menu"><a href="index.html">Accueil</a> <a href="connexion.html">Connexion</a> <a href="commande.html">Commande</a> <a href="infos.html">Infos</a></nav>
+<header class="infos-entete"><h1>Qui sommes-nous ?</h1><p>SneakerCI, boutique de chaussures à Abidjan.</p></header>
+<main class="infos-page">
+<section><h2>La boutique</h2><ul id="boutique"></ul></section>
+<section><h2>Livraison et retours</h2>
+  <p>Livraison à Abidjan en 24 à 48 h. Retour possible sous 7 jours (article non porté).</p></section>
+<section><h2>FAQ</h2><div id="faq"></div></section>
+<section><h2>Contact</h2>
+  <form id="contact" class="infos-formulaire" novalidate>
+    <label>Nom <input name="nom" required maxlength="80"></label>
+    <label>E-mail <input name="email" type="email" required maxlength="120"></label>
+    <label>Message <textarea name="message" required maxlength="1000"></textarea></label>
+    <button type="submit">Envoyer</button>
+    <p id="retour"></p>
+  </form></section>
+<section><h2>L'équipe</h2><ul id="equipe"></ul></section>
+</main>
+<script src="infos.js"></script>
+</body>
+</html>
