@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SneakerCI - Commande</title>
+<link rel="stylesheet" href="commande.css">
+</head>
+<script src="commande.js"></script>
+<body>
+<!-- Menu de navigation (le même sur toutes les pages) -->
+<nav class="commande-menu"><a href="index.html">Accueil</a> <a href="connexion.html">Connexion</a> <a href="commande.html">Commande</a> <a href="infos.html">Infos</a></nav>
+<main class="commande-page">
+<h1>Ma commande</h1>
+<!-- Récapitulatif du panier  -->
+<table class="commande-tableau">
+  <thead><tr><th>Produit</th><th>Taille</th><th>Prix</th><th>Quantité</th><th></th></tr></thead>
+  <tbody id="lignes"></tbody>
+</table>
+<p>Total : <strong id="total">0</strong> FCFA</p>
+<!-- Formulaire de commande -->
+<form id="formulaire" class="commande-formulaire" novalidate>
+  <label>Nom <input name="nom" required></label>
+  <label>Téléphone <input name="telephone" required></label>
+  <label>Adresse de livraison (Abidjan) <input name="adresse" required></label>
+  <label>Paiement
+    <select name="paiement"><option value="mobile_money">Mobile Money</option><option value="livraison">À la livraison</option></select>
+  </label>
+  <p id="erreur" class="commande-erreur"></p>
+  <button type="submit">Valider la commande</button>
+</form>
+<!-- Zone où s'affichera le numéro de commande -->
+<section id="confirmation" class="commande-confirmation"></section>
+</main>
+</body>
+</html>
