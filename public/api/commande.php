@@ -31,3 +31,32 @@ function valider_commande(array $d): array {
     if (!in_array($d['paiement'] ?? '', ['mobile_money', 'livraison'], true)) $e[] = 'Mode de paiement invalide';
     return $e;
 }
+// Ce bloc ne s'exécute que si le fichier est appelé par le navigateur (pas par les tests)
+if (basename(__FILE__) === basename($_SERVER['SCRIPT_FILENAME'] ?? '')) {
+    header('Content-Type: application/json; charset=utf-8');
+    session_start();
+    $methode = $_SERVER['REQUEST_METHOD'];
+    if ($methode === 'POST') {
+        $d = json_decode(file_get_contents('php://input'), true);
+        $d = is_array($d) ? $d : [];
+        $produits = require __DIR__ . '/../../src/produits.php';
+        $erreurs = valider_commande($d);
+        $total = calculer_total(is_array($d['lignes'] ?? null) ? $d['lignes'] : [], $produits);
+        if ($total === null) $erreurs[] = 'Panier vide ou invalide';
+        if ($erreurs) { http_response_code(400); echo json_encode(['erreurs' => $erreurs], JSON_UNESCAPED_UNICODE); exit; }
+        $numero = generer_numero();
+        // On nettoie le texte (htmlspecialchars) et on garde la commande dans la session
+        $_SESSION['commandes'][$numero] = [
+            'numero' => $numero,
+            'nom' => htmlspecialchars(trim($d['nom']), ENT_QUOTES, 'UTF-8'),
+            'adresse' => htmlspecialchars(trim($d['adresse']), ENT_QUOTES, 'UTF-8'),
+            'total' => $total,
+        ];
+        http_response_code(201);
+        echo json_encode($_SESSION['commandes'][$numero], JSON_UNESCAPED_UNICODE);
+    } elseif ($methode === 'GET') {
+        $numero = (string)($_GET['numero'] ?? '');
+        if (isset($_SESSION['commandes'][$numero])) echo json_encode($_SESSION['commandes'][$numero], JSON_UNESCAPED_UNICODE);
+        else { http_response_code(404); echo json_encode(['erreur' => 'Commande introuvable']); }
+    } else { http_response_code(405); echo json_encode(['erreur' => 'Méthode non autorisée']); }
+}
