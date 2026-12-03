@@ -5,7 +5,22 @@
 // Charge le tableau de produits créé par Chris
 function charger_produits(): array
 {
-    return require __DIR__ . '/../../src/produits.php';
+    $resultat = require __DIR__ . '/../../src/produits.php';
+
+    // Cas 1 : le fichier fait "return [...]"
+    if (is_array($resultat)) {
+        return $resultat;
+    }
+
+    // Cas 2 : le fichier met le tableau dans une variable ($produits ou $PRODUITS)
+    if (isset($produits) && is_array($produits)) {
+        return $produits;
+    }
+    if (isset($PRODUITS) && is_array($PRODUITS)) {
+        return $PRODUITS;
+    }
+
+    return [];
 }
 
 // Renvoie la liste des marques, sans doublon, triées

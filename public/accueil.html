@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SneakerCI - Accueil</title>
+  <link rel="stylesheet" href="accueil.css">
+</head>
+<body>
+  <!-- Menu de navigation fourni par Chris : remplace ce bloc par le sien s'il est différent -->
+  <nav class="accueil-menu">
+    <a href="index.html">Accueil</a>
+    <a href="connexion.html">Connexion</a>
+    <a href="commande.html">Commande</a>
+    <a href="infos.html">Infos</a>
+    <span class="accueil-compteur">Panier : <strong id="compteur-panier">0</strong></span>
+  </nav>
+
+  <header class="accueil-banniere">
+    <h1>SneakerCI</h1>
+    <p>Les meilleures sneakers, livrées partout à Abidjan.</p>
+  </header>
+
+  <main>
+    <!-- Recherche et filtres -->
+    <section class="accueil-filtres" aria-label="Recherche et filtres">
+      <input type="search" id="recherche" placeholder="Rechercher une chaussure..." aria-label="Recherche">
+      <select id="filtre-marque" aria-label="Filtrer par marque">
+        <option value="">Toutes les marques</option>
+      </select>
+      <input type="number" id="filtre-prix" min="0" step="1000" placeholder="Prix max (FCFA)" aria-label="Prix maximum">
+    </section>
+
+    <p id="message" class="accueil-message" role="status"></p>
+
+    <!-- Grille de cartes, remplie par accueil.js -->
+    <section id="grille" class="accueil-grille" aria-label="Liste des produits"></section>
+
+    <!-- Avantages -->
+    <section class="accueil-avantages">
+      <div><h2>Livraison</h2><p>Rapide dans tout Abidjan.</p></div>
+      <div><h2>Mobile Money</h2><p>Payez avec votre mobile.</p></div>
+      <div><h2>Retours</h2><p>Retour facile sous 7 jours.</p></div>
+    </section>
+  </main>
+
+  <script src="accueil.js"></script>
+</body>
+</html>

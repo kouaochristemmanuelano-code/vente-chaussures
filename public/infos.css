@@ -1,0 +1,13 @@
+/* Page Infos : classes préfixées "infos-" (téléphone d'abord) */
+body { font-family: Arial, sans-serif; margin: 0; }
+.infos-menu { background: #222; padding: 10px; }
+.infos-menu a { color: #fff; margin-right: 12px; text-decoration: none; }
+.infos-entete { background: #1d3557; color: #fff; text-align: center; padding: 24px 10px; }
+.infos-page { padding: 10px; max-width: 800px; margin: auto; }
+.infos-question { width: 100%; text-align: left; padding: 10px; background: #eee; border: 1px solid #ccc; cursor: pointer; }
+.infos-reponse { padding: 10px; border: 1px solid #ccc; border-top: none; }
+.infos-formulaire { display: grid; gap: 10px; }
+.infos-formulaire label { display: grid; gap: 4px; }
+.infos-formulaire input, .infos-formulaire textarea { padding: 8px; }
+.infos-succes { color: #070; } .infos-erreur { color: #d00; }
+@media (min-width: 700px) { .infos-page { padding: 20px; } }
