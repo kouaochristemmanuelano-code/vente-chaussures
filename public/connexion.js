@@ -46,3 +46,23 @@ formI.addEventListener('submit', async (ev) => {
     else message.textContent = data.erreur;
   } catch (e) { message.textContent = 'Erreur de connexion au serveur.'; }
 });
+cat >> public/connexion.js << 'EOF'
+
+document.getElementById('deconnexion').addEventListener('click', async () => {
+  await envoyer({ action: 'deconnexion' });
+  window.location.reload();
+});
+
+// Au chargement : une session existe-t-elle ?
+(async function () {
+  try {
+    const etat = await (await fetch('api/connexion.php')).json();
+    if (etat.connecte) {
+      document.getElementById('salut').textContent = 'Bonjour ' + etat.nom;
+      document.getElementById('salut').hidden = false;
+      document.getElementById('deconnexion').hidden = false;
+      document.getElementById('zone').hidden = true;
+    }
+  } catch (e) { /* on affiche simplement les formulaires */ }
+})();
+
