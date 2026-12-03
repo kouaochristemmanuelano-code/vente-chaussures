@@ -31,6 +31,7 @@ function valider_commande(array $d): array {
     if (!in_array($d['paiement'] ?? '', ['mobile_money', 'livraison'], true)) $e[] = 'Mode de paiement invalide';
     return $e;
 }
+
 // Ce bloc ne s'exécute que si le fichier est appelé par le navigateur (pas par les tests)
 if (basename(__FILE__) === basename($_SERVER['SCRIPT_FILENAME'] ?? '')) {
     header('Content-Type: application/json; charset=utf-8');
@@ -39,7 +40,9 @@ if (basename(__FILE__) === basename($_SERVER['SCRIPT_FILENAME'] ?? '')) {
     if ($methode === 'POST') {
         $d = json_decode(file_get_contents('php://input'), true);
         $d = is_array($d) ? $d : [];
-        $produits = require __DIR__ . '/../../src/produits.php';
+        // Charge les produits (marche que le fichier fasse "return [...]" ou "$produits = [...]")
+        $retour = require __DIR__ . '/../../src/produits.php';
+        if (is_array($retour)) { $produits = $retour; }
         $erreurs = valider_commande($d);
         $total = calculer_total(is_array($d['lignes'] ?? null) ? $d['lignes'] : [], $produits);
         if ($total === null) $erreurs[] = 'Panier vide ou invalide';
